@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Mileage Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+        }
+        .container {
+            width: 420px;
+            margin: auto;
+            margin-top: 100px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .footer {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Car Mileage Prediction</h2>
+
+        <form action="/predict" method="post">
+            <input type="number" step="any" name="HP" placeholder="Enter Horse Power (HP)" required>
+            <input type="number" step="any" name="SP" placeholder="Enter Top Speed (SP)" required>
+            <input type="number" step="any" name="VOL" placeholder="Enter Volume (VOL)" required>
+
+            <button type="submit">Predict MPG</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Multilinear Regression Model | MPG Prediction
+        </div>
+    </div>
+</body>
+</html>
